@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Online Food Ordering</title>
+
+    <link rel="stylesheet" href="{% static 'restaurants/css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Search restaurants or food">
+            <button id="searchButton">Search</button>
+        </div>
+
+        <div class="nav-links">
+
+    <a href="/">Home</a>
+    <a href="#restaurants">Restaurants</a>
+    <a href="{% url 'cart' %}">🛒 My Cart</a>
+    <a href="{% url 'profile' %}">👤 My Profile</a>
+
+    {% if user.is_authenticated %}
+
+        <span>Welcome, {{ user.username }}</span>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
+
+    {% endif %}
+
+</div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Discover the Best Food Near You</h1>
+        <p>Order delicious food from your favourite restaurants.</p>
+        <button onclick="document.getElementById('restaurants').scrollIntoView()">
+            Explore Restaurants
+        </button>
+    </div>
+</section>
+
+<section class="categories">
+    <h2>What's on your mind?</h2>
+
+    <div class="category-container">
+        {% for category in categories %}
+        <div class="category">
+            {% if category.image %}
+                <img src="{{ category.image }}" alt="{{ category.name }}">
+            {% else %}
+                <div class="category-placeholder">🍽️</div>
+            {% endif %}
+            <h3>{{ category.name }}</h3>
+        </div>
+        {% empty %}
+        <p>No categories available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="restaurants" id="restaurants">
+    <h2>Popular Restaurants Near You</h2>
+
+    <div class="restaurant-container">
+
+        {% for restaurant in restaurants %}
+<div class="restaurant-card searchable">
+
+    <a href="{% url 'restaurant_detail' restaurant.id %}"
+       style="display:block; text-decoration:none; color:inherit;">
+
+        {% if restaurant.image %}
+            <img src="{{ restaurant.image }}" alt="{{ restaurant.name }}">
+        {% else %}
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500"
+                 alt="Restaurant">
+        {% endif %}
+
+        <div class="restaurant-info">
+            <h3>{{ restaurant.name }}</h3>
+            <p>{{ restaurant.cuisine }}</p>
+            <span>⭐ {{ restaurant.rating }}</span>
+            <h4>₹{{ restaurant.price_for_one }} for one</h4>
+            <p>{{ restaurant.location }}</p>
+            <p>🕒 {{ restaurant.delivery_time }}</p>
+            <p>{{ restaurant.description }}</p>
+        </div>
+
+    </a>
+
+</div>
+{% endfor %} 
+
+    </div>
+</section>
+
+<section class="restaurants">
+    <h2>Popular Food Items</h2>
+
+    <div class="restaurant-container">
+
+        {% for item in food_items %}
+        <div class="restaurant-card searchable">
+
+            {% if item.image %}
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500"
+                     alt="{{ item.name }}">
+            {% endif %}
+
+            <div class="restaurant-info">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.restaurant.name }}</p>
+                <h4>₹{{ item.price }}</h4>
+                <p>{{ item.description }}</p>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <p>No food items available yet.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+<footer>
+    <h2>Foodie</h2>
+    <p>Delicious food delivered to your doorstep.</p>
+    <p>© 2026 Foodie. All Rights Reserved.</p>
+</footer>
+
+<script src="{% static 'restaurants/js/script.js' %}"></script>
+
+</body>
+</html>

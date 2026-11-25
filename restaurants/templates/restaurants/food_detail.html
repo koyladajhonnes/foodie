@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.name }} - Foodie</title>
+    <link rel="stylesheet" href="{% static 'restaurants/css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'cart' %}">🛒 My Cart</a>
+        </div>
+    </nav>
+</header>
+
+<section class="restaurants">
+    <div class="restaurant-card">
+        {% if item.image %}
+            <img src="{{ item.image }}" alt="{{ item.name }}" style="width:100%; max-width:500px;">
+        {% endif %}
+
+        <div class="restaurant-info">
+            <h1>{{ item.name }}</h1>
+            <p>{{ item.description }}</p>
+            <h2>₹{{ item.price }}</h2>
+
+            <form method="POST" action="{% url 'add_to_cart' item.id %}">
+                {% csrf_token %}
+
+                <label>Quantity:</label>
+                <input type="number" name="quantity" value="1" min="1" max="20">
+
+                <button type="submit">Add to Cart 🛒</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - Foodie</title>
+
+    <link rel="stylesheet" href="{% static 'restaurants/css/style.css' %}">
+
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .sidebar, .profile-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .sidebar h2 {
+            color: #e85d04;
+            margin-bottom: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #fff0e6;
+            color: #e85d04;
+        }
+
+        .profile-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .profile-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .profile-card p {
+            margin: 12px 0;
+        }
+
+        .order-card {
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #e85d04;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'cart' %}">My Cart 🛒</a>
+        </div>
+    </nav>
+</header>
+
+<h1 style="text-align:center; margin-top:30px;">
+    My Account 👤
+</h1>
+
+<div class="profile-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>My Account</h2>
+
+        <a href="#personal">👤 Personal Information</a>
+        <a href="#orders">📦 My Orders</a>
+        <a href="#addresses">📍 My Addresses</a>
+        <a href="#refunds">💰 Refunds</a>
+        <a href="#returns">↩ Returns</a>
+        <a href="{% url 'logout' %}">🚪 Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="profile-content">
+
+        <section id="personal">
+
+            <h2>Personal Information</h2>
+
+            <div class="profile-card">
+
+                <p><strong>Username:</strong> {{ user.username }}</p>
+
+                <p><strong>First Name:</strong> {{ user.first_name }}</p>
+
+                <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+
+                <p><strong>Email:</strong> {{ user.email }}</p>
+
+            </div>
+
+        </section>
+
+        <section id="orders">
+
+            <h2>My Orders</h2>
+
+            {% for order in orders %}
+
+                <div class="order-card">
+
+                    <h3>Order #{{ order.id }}</h3>
+
+                    <p><strong>Date:</strong> {{ order.created_at }}</p>
+
+                    <p><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+
+                    <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status">{{ order.order_status }}</span>
+                    </p>
+
+                    <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <p>You haven't placed any orders yet.</p>
+
+            {% endfor %}
+
+        </section>
+
+        <section id="addresses">
+
+            <h2>My Addresses</h2>
+
+            <div class="profile-card">
+                <p>Your saved delivery addresses will appear here.</p>
+                <p>Address management will be added next.</p>
+            </div>
+
+        </section>
+
+        <section id="refunds">
+
+            <h2>Refunds</h2>
+
+            <div class="profile-card">
+                <p>No refund requests yet.</p>
+            </div>
+
+        </section>
+
+        <section id="returns">
+
+            <h2>Returns & Cancellations</h2>
+
+            <div class="profile-card">
+                <p>No cancellation requests yet.</p>
+            </div>
+
+        </section>
+
+        <a href="/" class="home-btn">Continue Shopping</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

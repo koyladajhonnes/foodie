@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Foodie</title>
+
+    <link rel="stylesheet"
+          href="{% static 'restaurants/css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        </div>
+    </nav>
+</header>
+
+<section class="restaurants">
+
+    <h2>Welcome Back!</h2>
+
+    <p>Login to your Foodie account.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="{% url 'signup' %}">Create Account</a>
+    </p>
+
+</section>
+
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            

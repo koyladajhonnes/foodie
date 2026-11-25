@@ -1,0 +1,96 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ restaurant.name }} - Foodie</title>
+
+    <link rel="stylesheet" href="{% static 'restaurants/css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'cart' %}">🛒 My Cart</a>
+        </div>
+    </nav>
+</header>
+
+<section class="restaurants">
+
+    <h1>{{ restaurant.name }}</h1>
+
+    {% if restaurant.image %}
+        <img src="{{ restaurant.image }}"
+             alt="{{ restaurant.name }}"
+             style="width:100%; max-width:500px; border-radius:12px;">
+    {% endif %}
+
+    <p>{{ restaurant.description }}</p>
+    <p>Location: {{ restaurant.location }}</p>
+    <p>Cuisine: {{ restaurant.cuisine }}</p>
+    <p>Rating: ⭐ {{ restaurant.rating }}</p>
+    <p>Delivery Time: {{ restaurant.delivery_time }}</p>
+
+    <hr>
+
+    <h2>Our Menu 🍽️</h2>
+
+    <div class="restaurant-container">
+
+        {% for item in food_items %}
+
+        <div class="restaurant-card">
+
+            {% if item.image %}
+                <img src="{{ item.image }}"
+                     alt="{{ item.name }}"
+                     style="width:100%;">
+            {% endif %}
+
+            <div class="restaurant-info">
+
+               <h3>{{ item.name }}</h3>
+
+                <p>{{ item.description }}</p>
+
+                <h3>₹{{ item.price }}</h3>
+
+                <form method="POST"
+                      action="{% url 'add_to_cart' item.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Add to Cart 🛒
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <p>No food items available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'cart' %}">View My Cart 🛒</a>
+
+</section>
+
+</body>
+</html>

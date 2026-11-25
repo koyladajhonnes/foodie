@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - Foodie</title>
+
+    <link rel="stylesheet" href="{% static 'restaurants/css/style.css' %}">
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .success-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            text-align: center;
+        }
+
+        .success-container h1 {
+            color: #198754;
+            text-align: center;
+        }
+
+        .success-message {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .order-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .detail-row span:last-child {
+            text-align: right;
+        }
+
+        .total-row {
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .delivery-message {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .home-btn {
+            display: block;
+            text-align: center;
+            background: #e85d04;
+            color: white;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .home-btn:hover {
+            background: #d9480f;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+        </div>
+    </nav>
+</header>
+
+<div class="success-container">
+
+    <div class="success-icon">🎉</div>
+
+    <h1>Order Confirmed!</h1>
+
+    <p class="success-message">
+        Thank you for ordering with Foodie.
+        Your delicious food is on its way!
+    </p>
+
+    <div class="order-details">
+
+        <h2>Order Details</h2>
+
+        <div class="detail-row">
+            <span>Order ID</span>
+            <strong>#{{ order.id }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Customer Name</span>
+            <strong>{{ order.customer_name }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Phone Number</span>
+            <strong>{{ order.phone }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Delivery Address</span>
+            <strong>{{ order.address }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Delivery Method</span>
+            <strong>{{ order.delivery_method }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Method</span>
+            <strong>{{ order.payment_method }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Status</span>
+            <strong>{{ order.payment_status }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Order Status</span>
+            <strong>{{ order.order_status }}</strong>
+        </div>
+
+        <hr>
+
+        <div class="detail-row">
+            <span>Subtotal</span>
+            <span>₹{{ order.subtotal }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Delivery Fee</span>
+            <span>₹{{ order.delivery_fee }}</span>
+        </div>
+
+        <div class="detail-row total-row">
+            <span>Total Amount</span>
+            <span>₹{{ order.total_amount }}</span>
+        </div>
+
+    </div>
+
+    <div class="delivery-message">
+        🚚 Estimated Delivery:
+        <strong>{{ order.estimated_delivery }}</strong>
+        <p>Your order has been successfully placed!</p>
+    </div>
+
+    <a href="/" class="home-btn">Continue Shopping</a>
+
+</div>
+
+</body>
+</html>

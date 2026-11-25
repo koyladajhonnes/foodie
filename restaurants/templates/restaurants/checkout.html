@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - Foodie</title>
+
+    <link rel="stylesheet" href="{% static 'restaurants/css/style.css' %}">
+
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .checkout-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .checkout-box input,
+        .checkout-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+
+        .bill-total {
+            font-size: 21px;
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 14px;
+            background: #e85d04;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .place-order-btn:hover {
+            background: #d9480f;
+        }
+
+        .food-row {
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+
+        .error-message {
+            color: red;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Foodie</h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'cart' %}">My Cart 🛒</a>
+        </div>
+    </nav>
+</header>
+
+<h1 style="text-align:center; margin-top:30px;">
+    Checkout & Billing
+</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="checkout-container">
+
+        <!-- Customer Details -->
+        <div class="checkout-box">
+
+            <h2>Delivery Details 📍</h2>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <label>Customer Name</label>
+            <input type="text"
+                   name="customer_name"
+                   placeholder="Enter your full name"
+                   value="{{ request.POST.customer_name }}"
+                   required>
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter phone number"
+                   value="{{ request.POST.phone }}"
+                   required>
+
+            <label>Delivery Address</label>
+            <textarea name="address"
+                      rows="4"
+                      placeholder="Enter your complete delivery address"
+                      required>{{ request.POST.address }}</textarea>
+
+            <h2>Payment Method 💳</h2>
+
+            <label>
+                <input type="radio"
+                       name="payment_method"
+                       value="Cash on Delivery"
+                       checked>
+                Cash on Delivery
+            </label>
+
+            <p style="color:green; margin-top:10px;">
+                Pay when your food arrives.
+            </p>
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="checkout-box">
+
+            <h2>Order Summary 🛒</h2>
+
+            {% for entry in cart_items %}
+                <div class="food-row">
+                    <strong>{{ entry.item.name }}</strong>
+
+                    <div class="bill-row">
+                        <span>
+                            ₹{{ entry.item.price }} × {{ entry.quantity }}
+                        </span>
+
+                        <span>₹{{ entry.subtotal }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="bill-row">
+                <span>Subtotal</span>
+                <span>₹{{ subtotal }}</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Delivery Fee</span>
+                <span>₹{{ delivery_fee }}</span>
+            </div>
+
+            <div class="bill-row bill-total">
+                <span>Total Amount</span>
+                <span>₹{{ total }}</span>
+            </div>
+
+            <button type="submit" class="place-order-btn">
+                Place Order – ₹{{ total }}
+            </button>
+
+        </div>
+
+    </div>
+</form>
+
+</body>
+</html>
